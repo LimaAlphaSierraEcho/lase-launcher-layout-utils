@@ -35,6 +35,7 @@ export interface Instance {
   key?: string;
   name: string;
   slug: string;
+  folderName?: string | null;
   description: string | null;
   currentVersion: string;
   createdAt: string;
