@@ -3,6 +3,7 @@ import type { LauncherContext } from "./types/layout";
 import type { Instance } from "./types/instance";
 import type { MinecraftProfile } from "./types/auth";
 import type { LocalInstanceInfo } from "./types/minecraft";
+import type { PluginComponentInjection, PluginManagerContext } from "./types/plugin";
 
 export class LauncherUtils {
     private readonly _activeTab: Ref<"instances" | "settings" | "account">;
@@ -48,6 +49,22 @@ export class LauncherUtils {
 
     get views(): LauncherContext["views"] | undefined {
         return this._views;
+    }
+
+    get plugins(): PluginManagerContext | undefined {
+        return this.launcher?.plugins;
+    }
+
+    getInjections(slotName: string): PluginComponentInjection[] {
+        return this.launcher?.plugins?.getInjections(slotName) || [];
+    }
+
+    async executeHook(hookName: string, ...args: any[]): Promise<any[]> {
+        return (await this.launcher?.plugins?.executeHook(hookName, ...args)) || [];
+    }
+
+    async executeCancellableHook(hookName: string, ...args: any[]): Promise<boolean> {
+        return (await this.launcher?.plugins?.executeCancellableHook(hookName, ...args)) ?? true;
     }
 
     handleSelectInstance(inst: Instance | any): void {

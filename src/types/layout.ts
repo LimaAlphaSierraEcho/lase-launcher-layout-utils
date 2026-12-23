@@ -3,6 +3,7 @@ import type { Instance, LauncherConfig } from "./instance";
 import type { LocalInstanceInfo } from "./minecraft";
 import type { MinecraftProfile } from "./auth";
 import type { UpdateCheckResult, UpdateProgressPayload } from "./update";
+import type { PluginManagerContext } from "./plugin";
 
 export interface LayoutInfos {
     // mandatory fields for a layout
@@ -32,6 +33,7 @@ export interface LayoutViews {
     AccountView: Component;
     UpdateModal: Component;
     KeyModal: Component;
+    PluginSlot?: Component;
 }
 
 export interface LauncherContext {
@@ -127,4 +129,7 @@ export interface LauncherContext {
         reloadLayout: () => Promise<void>;
         clearCache: () => Promise<void>;
     };
+
+    // Plugin system
+    plugins: PluginManagerContext;
 }
