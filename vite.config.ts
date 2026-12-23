@@ -11,6 +11,7 @@ export default defineConfig({
         index: path.resolve(__dirname, "src/index.ts"),
         "types/index": path.resolve(__dirname, "src/types/index.ts"),
         "types/layout": path.resolve(__dirname, "src/types/layout.ts"),
+        "types/plugin": path.resolve(__dirname, "src/types/plugin.ts"),
       },
       name: "LaseLauncherLayoutUtils",
       formats: ["es", "cjs"],

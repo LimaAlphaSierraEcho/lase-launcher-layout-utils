@@ -21,6 +21,10 @@
     "./types/layout": {
       "types": "./dist/types/layout.d.ts",
       "import": "./dist/types/layout.js"
+    },
+    "./types/plugin": {
+      "types": "./dist/types/plugin.d.ts",
+      "import": "./dist/types/plugin.js"
     }
   },
   "files": [
